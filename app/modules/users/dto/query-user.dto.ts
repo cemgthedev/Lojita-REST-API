@@ -1,5 +1,5 @@
 import { PaginationDto } from '@/common/dtos/pagination.dto';
-import { Role } from '@/modules/users/enums/role.enum';
+import { ROLE } from '@/modules/users/enums/role.enum';
 import { IsEnum, IsOptional, IsString } from 'class-validator';
 
 export class QueryUserDto extends PaginationDto {
@@ -7,7 +7,7 @@ export class QueryUserDto extends PaginationDto {
   @IsOptional()
   name!: string;
 
-  @IsEnum(Role)
+  @IsEnum(ROLE)
   @IsOptional()
-  role!: Role;
+  role!: ROLE;
 }

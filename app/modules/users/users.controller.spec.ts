@@ -10,7 +10,7 @@ import { User } from '@/entities/user.entity';
 import { CreateUserDto } from '@/modules/users/dto/create-user.dto';
 import { QueryUserDto } from '@/modules/users/dto/query-user.dto';
 import { UpdateUserDto } from '@/modules/users/dto/update-user.dto';
-import { Role } from '@/modules/users/enums/role.enum';
+import { ROLE } from '@/modules/users/enums/role.enum';
 import { ConflictException, NotFoundException } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { UsersController } from './users.controller';
@@ -29,7 +29,7 @@ describe('UsersController', () => {
     cpf: '12345678901',
     email: 'ana@example.com',
     password: 'password',
-    role: Role.CUSTOMER,
+    role: ROLE.CUSTOMER,
   };
 
   const user: User = {
@@ -78,7 +78,7 @@ describe('UsersController', () => {
     it('should pass the query filters to the service', async () => {
       const query: QueryUserDto = {
         name: 'Ana',
-        role: Role.CUSTOMER,
+        role: ROLE.CUSTOMER,
         limit: 10,
         page: 1,
       };

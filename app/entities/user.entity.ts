@@ -1,6 +1,6 @@
 import { Store } from '@/entities/store.entity';
 import { UserAddress } from '@/entities/user-address.entity';
-import { Role } from '@/modules/users/enums/role.enum';
+import { ROLE } from '@/modules/users/enums/role.enum';
 import {
   Column,
   CreateDateColumn,
@@ -26,17 +26,17 @@ export class User {
   @Column({ type: 'varchar', length: 100, nullable: true })
   whatsapp?: string;
 
-  @Column({ type: 'varchar', length: 11 })
+  @Column({ type: 'varchar', length: 11, nullable: true })
   cpf?: string;
 
   @Column({ type: 'varchar', length: 100 })
   email!: string;
 
-  @Column({ type: 'varchar', length: 20 })
+  @Column({ type: 'varchar', length: 1024 })
   password!: string;
 
-  @Column({ type: 'enum', enum: Role, default: Role.CUSTOMER })
-  role!: Role;
+  @Column({ type: 'enum', enum: ROLE, default: ROLE.CUSTOMER })
+  role!: ROLE;
 
   @Column({ type: 'number', nullable: true })
   storeId?: number;

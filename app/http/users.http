@@ -1,16 +1,50 @@
+# Users API — HTTP Tests
+
 @baseUrl = http://localhost:3000
 @userId = 1
 
-### List users
-GET {{baseUrl}}/users
+# Tokens: substitua pelos tokens retornados no login.
+@adminToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiYWRtaW5AZXhhbXBsZS5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3OTcwMTA3NDYsImV4cCI6MTc5NzAxNDM0NiwiYXVkIjoiaHR0cDovL2xvY2FsaG9zdDozMDAxIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDozMDAxIn0.3UEt5lLcKBAn-D9UvBYtc60VoTLBQgTJLL3MGDzdyFA
+@supportToken = COLE_O_TOKEN_SUPPORT
+@customerToken = COLE_O_TOKEN_CUSTOMER
+@invalidToken = token-invalido
 
-### List users with pagination and filters
-GET {{baseUrl}}/users?limit=10&page=1&name=Maria&role=customer
+# ==================================================
+# AUTHENTICATION
+# ==================================================
 
-### Get a user by ID
-GET {{baseUrl}}/users/{{userId}}
+### Login as Admin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
 
-### Create a user
+{
+  "email": "admin@example.com",
+  "password": "change-me"
+}
+
+### Login as Support
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "support@example.com",
+  "password": "change-me"
+}
+
+### Login as Customer
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "customer@example.com",
+  "password": "change-me"
+}
+
+# ==================================================
+# CREATE USER — POST /users
+# ==================================================
+
+### Create user — Public route (no token required)
 POST {{baseUrl}}/users
 Content-Type: application/json
 
@@ -24,8 +58,104 @@ Content-Type: application/json
   "role": "customer"
 }
 
-### Update a user
+### Create user — Attempt to create an Admin (security test)
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "Unauthorized Admin",
+  "email": "admin@example.com",
+  "password": "change-me",
+  "role": "admin"
+}
+
+# ==================================================
+# LIST USERS — GET /users
+# Required: ADMIN or SUPPORT
+# ==================================================
+
+### List users — Without token (expected: 401)
+GET {{baseUrl}}/users
+
+### List users — Invalid token (expected: 401)
+GET {{baseUrl}}/users
+Authorization: Bearer {{invalidToken}}
+
+### List users — Customer token (expected: 403)
+GET {{baseUrl}}/users
+Authorization: Bearer {{customerToken}}
+
+### List users — Admin token (expected: 200)
+GET {{baseUrl}}/users
+Authorization: Bearer {{adminToken}}
+
+### List users — Support token (expected: 200)
+GET {{baseUrl}}/users
+Authorization: Bearer {{supportToken}}
+
+### List users with pagination and filters — Admin
+GET {{baseUrl}}/users?limit=10&page=1&name=Maria&role=customer
+Authorization: Bearer {{adminToken}}
+
+# ==================================================
+# GET USER BY ID — GET /users/:id
+# Required: authenticated user
+# ==================================================
+
+### Get user — Without token (expected: 401)
+GET {{baseUrl}}/users/{{userId}}
+
+### Get user — Invalid token (expected: 401)
+GET {{baseUrl}}/users/{{userId}}
+Authorization: Bearer {{invalidToken}}
+
+### Get user — Customer token (expected: 200 if user exists)
+GET {{baseUrl}}/users/{{userId}}
+Authorization: Bearer {{customerToken}}
+
+### Get user — Admin token (expected: 200 if user exists)
+GET {{baseUrl}}/users/{{userId}}
+Authorization: Bearer {{adminToken}}
+
+### Get user — Invalid ID (expected: 400)
+GET {{baseUrl}}/users/invalid
+Authorization: Bearer {{adminToken}}
+
+# ==================================================
+# UPDATE USER — PATCH /users/:id
+# Required: ADMIN or SUPPORT
+# ==================================================
+
+### Update user — Without token (expected: 401)
 PATCH {{baseUrl}}/users/{{userId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "Maria Silva Santos"
+}
+
+### Update user — Invalid token (expected: 401)
+PATCH {{baseUrl}}/users/{{userId}}
+Authorization: Bearer {{invalidToken}}
+Content-Type: application/json
+
+{
+  "name": "Maria Silva Santos"
+}
+
+### Update user — Customer token (expected: 403)
+PATCH {{baseUrl}}/users/{{userId}}
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "name": "Unauthorized Update"
+}
+
+### Update user — Admin token (expected: 200)
+PATCH {{baseUrl}}/users/{{userId}}
+Authorization: Bearer {{adminToken}}
 Content-Type: application/json
 
 {
@@ -33,5 +163,35 @@ Content-Type: application/json
   "whatsapp": "5511888888888"
 }
 
-### Delete a user
+### Update user — Support token (expected: 200)
+PATCH {{baseUrl}}/users/{{userId}}
+Authorization: Bearer {{supportToken}}
+Content-Type: application/json
+
+{
+  "name": "Maria Silva Santos"
+}
+
+# ==================================================
+# DELETE USER — DELETE /users/:id
+# Required: ADMIN or SUPPORT
+# ==================================================
+
+### Delete user — Without token (expected: 401)
 DELETE {{baseUrl}}/users/{{userId}}
+
+### Delete user — Invalid token (expected: 401)
+DELETE {{baseUrl}}/users/{{userId}}
+Authorization: Bearer {{invalidToken}}
+
+### Delete user — Customer token (expected: 403)
+DELETE {{baseUrl}}/users/{{userId}}
+Authorization: Bearer {{customerToken}}
+
+### Delete user — Admin token (expected: 200 or 204)
+DELETE {{baseUrl}}/users/{{userId}}
+Authorization: Bearer {{adminToken}}
+
+### Delete user — Support token (expected: 200 or 204)
+DELETE {{baseUrl}}/users/{{userId}}
+Authorization: Bearer {{supportToken}}

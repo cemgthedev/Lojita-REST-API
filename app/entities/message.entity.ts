@@ -1,6 +1,5 @@
 import { Chat } from '@/entities/chat.entity';
 import { User } from '@/entities/user.entity';
-import { Role } from '@/modules/users/enums/role.enum';
 
 import {
   Column,

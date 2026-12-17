@@ -1,3 +1,4 @@
+import { HashingService } from '@/auth/hashing/hashing.service';
 import { PaginationResponse } from '@/common/types/pagination-response.type';
 import { User } from '@/entities/user.entity';
 import { QueryUserDto } from '@/modules/users/dto/query-user.dto';
@@ -20,6 +21,7 @@ export type UsersResponse = {
 export class UsersService {
   constructor(
     @InjectRepository(User) readonly usersRepository: Repository<User>,
+    private readonly hashService: HashingService,
   ) {}
 
   async create(user: CreateUserDto) {
@@ -31,17 +33,22 @@ export class UsersService {
       throw new ConflictException(`O email ${user.email} já foi cadastrado`);
     }
 
-    const cpfRegistered: boolean = await this.usersRepository.exists({
-      where: { cpf: user.cpf },
-    });
+    const cpfRegistered: boolean = user.cpf
+      ? await this.usersRepository.exists({
+          where: { cpf: user.cpf },
+        })
+      : false;
 
     if (cpfRegistered) {
       throw new ConflictException('CPF já cadastrado');
     }
 
-    const newUser: User = this.usersRepository.create(user);
+    const password = await this.hashService.hash(user.password);
 
-    return this.usersRepository.save(newUser);
+    const newUser = this.usersRepository.create({ ...user, password });
+    const userEntity = await this.usersRepository.save(newUser);
+
+    return userEntity;
   }
 
   async query(query: QueryUserDto) {

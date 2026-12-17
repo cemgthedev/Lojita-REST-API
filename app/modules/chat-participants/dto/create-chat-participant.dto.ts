@@ -1,11 +1,11 @@
+import { ROLE } from '@/modules/users/enums/role.enum';
 import { Type } from 'class-transformer';
 import { IsEnum, IsInt, IsNotEmpty } from 'class-validator';
-import { Role } from '@/modules/users/enums/role.enum';
 
 export class CreateChatParticipantDto {
-  @IsEnum(Role)
+  @IsEnum(ROLE)
   @IsNotEmpty()
-  role!: Role;
+  role!: ROLE;
 
   @IsInt()
   @Type(() => Number)

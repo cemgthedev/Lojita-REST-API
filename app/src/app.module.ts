@@ -36,6 +36,7 @@ import { StoresModule } from '../modules/stores/stores.module';
 import { UsersModule } from '../modules/users/users.module';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { AuthModule } from '@/auth/auth.module';
 
 @Module({
   imports: [
@@ -81,6 +82,7 @@ import { AppService } from './app.service';
     VariantsModule,
     VariantAttributesModule,
     VariantImagesModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [

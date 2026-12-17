@@ -1,4 +1,4 @@
-import { Role } from '@/modules/users/enums/role.enum';
+import { ROLE } from '@/modules/users/enums/role.enum';
 import {
   IsEmail,
   IsEnum,
@@ -32,7 +32,7 @@ export class CreateUserDto {
   @IsNotEmpty()
   password!: string;
 
-  @IsEnum(Role)
+  @IsEnum(ROLE)
   @IsNotEmpty()
-  role!: Role;
+  role!: ROLE;
 }

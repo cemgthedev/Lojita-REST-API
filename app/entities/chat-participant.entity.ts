@@ -1,6 +1,6 @@
 import { Chat } from '@/entities/chat.entity';
 import { User } from '@/entities/user.entity';
-import { Role } from '@/modules/users/enums/role.enum';
+import { ROLE } from '@/modules/users/enums/role.enum';
 
 import {
   Column,
@@ -21,9 +21,9 @@ export class ChatParticipant {
 
   @Column({
     type: 'enum',
-    enum: Role,
+    enum: ROLE,
   })
-  role!: Role;
+  role!: ROLE;
 
   @Column({ type: 'int' })
   chatId!: number;

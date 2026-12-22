@@ -42,9 +42,9 @@ import { AppService } from './app.service';
   imports: [
     ThrottlerModule.forRoot([
       {
-        ttl: 60000,
-        limit: 60,
-        blockDuration: 10000,
+        ttl: Number(process.env.THROTTLE_TTL ?? 60000),
+        limit: Number(process.env.THROTTLE_LIMIT ?? 60),
+        blockDuration: Number(process.env.THROTTLE_BLOCK_DURATION ?? 10000),
       },
     ]),
     DBConnectModule.register({

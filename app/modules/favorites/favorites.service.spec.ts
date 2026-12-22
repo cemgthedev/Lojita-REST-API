@@ -14,7 +14,7 @@ import { Variant } from '@/entities/variant.entity';
 import { CreateFavoriteDto } from '@/modules/favorites/dto/create-favorite.dto';
 import { QueryFavoriteDto } from '@/modules/favorites/dto/query-favorite.dto';
 import { UsersService } from '@/modules/users/users.service';
-import { Role } from '@/modules/users/enums/role.enum';
+import { ROLE } from '@/modules/users/enums/role.enum';
 import { VariantsService } from '@/modules/variants/variants.service';
 import { ConflictException, NotFoundException } from '@nestjs/common';
 import { DeleteResult, Repository, SelectQueryBuilder } from 'typeorm';
@@ -37,7 +37,7 @@ describe('FavoritesService', () => {
     name: 'Ana Silva',
     email: 'ana@example.com',
     password: 'password',
-    role: Role.CUSTOMER,
+    role: ROLE.CUSTOMER,
     createdAt: new Date('2026-01-01'),
     updatedAt: new Date('2026-01-01'),
   };

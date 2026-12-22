@@ -17,7 +17,7 @@ import { ORDER_STATUS } from '@/modules/orders/enums/order-status.enum';
 import { CreateOrderItemDto } from '@/modules/order-items/dto/create-order-item.dto';
 import { QueryOrderItemDto } from '@/modules/order-items/dto/query-order-item.dto';
 import { UsersService } from '@/modules/users/users.service';
-import { Role } from '@/modules/users/enums/role.enum';
+import { ROLE } from '@/modules/users/enums/role.enum';
 import { VariantsService } from '@/modules/variants/variants.service';
 import { ConflictException, NotFoundException } from '@nestjs/common';
 import { DeleteResult, Repository, SelectQueryBuilder } from 'typeorm';
@@ -69,7 +69,7 @@ describe('OrderItemsService', () => {
     name: 'Ana Silva',
     email: 'ana@example.com',
     password: 'password',
-    role: Role.SELLER,
+    role: ROLE.SELLER,
     createdAt: new Date('2026-01-01'),
     updatedAt: new Date('2026-01-01'),
   };

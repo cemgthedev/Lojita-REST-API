@@ -8,7 +8,7 @@ import { User } from '@/entities/user.entity';
 import { CreateUserAddressDto } from '@/modules/user-address/dto/create-user-address.dto';
 import { QueryUserAddressDto } from '@/modules/user-address/dto/query-user-address.dto';
 import { TYPE_ADDRESS } from '@/modules/user-address/enums/type-address.enum';
-import { Role } from '@/modules/users/enums/role.enum';
+import { ROLE } from '@/modules/users/enums/role.enum';
 import { UsersService } from '@/modules/users/users.service';
 import { ConflictException, NotFoundException } from '@nestjs/common';
 import { DeleteResult, Repository, SelectQueryBuilder } from 'typeorm';
@@ -48,7 +48,7 @@ describe('UserAddressService', () => {
     name: 'Ana Silva',
     email: 'ana@example.com',
     password: 'password',
-    role: Role.CUSTOMER,
+    role: ROLE.CUSTOMER,
     createdAt: new Date('2026-01-01'),
     updatedAt: new Date('2026-01-01'),
   });
@@ -76,7 +76,7 @@ describe('UserAddressService', () => {
       findOne: jest.fn(),
       update: jest.fn(),
       remove: jest.fn(),
-    };
+    } as unknown as jest.Mocked<UsersService>;
 
     service = new UserAddressService(repository, usersService);
   });

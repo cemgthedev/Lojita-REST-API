@@ -12,7 +12,7 @@ import { User } from '@/entities/user.entity';
 import { CreateOrderDto } from '@/modules/orders/dto/create-order.dto';
 import { QueryOrderDto } from '@/modules/orders/dto/query-order.dto';
 import { ORDER_STATUS } from '@/modules/orders/enums/order-status.enum';
-import { Role } from '@/modules/users/enums/role.enum';
+import { ROLE } from '@/modules/users/enums/role.enum';
 import { UsersService } from '@/modules/users/users.service';
 import { ConflictException, NotFoundException } from '@nestjs/common';
 import { DeleteResult, Repository, SelectQueryBuilder } from 'typeorm';
@@ -38,7 +38,7 @@ describe('OrdersService', () => {
     name: 'Ana Silva',
     email: 'ana@example.com',
     password: 'password',
-    role: Role.CUSTOMER,
+    role: ROLE.CUSTOMER,
     createdAt: new Date('2026-01-01'),
     updatedAt: new Date('2026-01-01'),
   };

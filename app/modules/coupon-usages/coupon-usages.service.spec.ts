@@ -17,7 +17,7 @@ import { COUPON_TYPE } from '@/modules/coupons/enums/coupon-type.enum';
 import { CouponsService } from '@/modules/coupons/coupons.service';
 import { ORDER_STATUS } from '@/modules/orders/enums/order-status.enum';
 import { OrdersService } from '@/modules/orders/orders.service';
-import { Role } from '@/modules/users/enums/role.enum';
+import { ROLE } from '@/modules/users/enums/role.enum';
 import { UsersService } from '@/modules/users/users.service';
 import {
   BadRequestException,
@@ -47,7 +47,7 @@ describe('CouponUsagesService', () => {
     name: 'Ana Silva',
     email: 'ana@example.com',
     password: 'password',
-    role: Role.CUSTOMER,
+    role: ROLE.CUSTOMER,
     createdAt: new Date('2026-01-01'),
     updatedAt: new Date('2026-01-01'),
   };

@@ -11,7 +11,7 @@ import { ChatParticipant } from '@/entities/chat-participant.entity';
 import { CreateChatParticipantDto } from '@/modules/chat-participants/dto/create-chat-participant.dto';
 import { QueryChatParticipantDto } from '@/modules/chat-participants/dto/query-chat-participant.dto';
 import { UpdateChatParticipantDto } from '@/modules/chat-participants/dto/update-chat-participant.dto';
-import { Role } from '@/modules/users/enums/role.enum';
+import { ROLE } from '@/modules/users/enums/role.enum';
 import { ConflictException, NotFoundException } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { ChatParticipantsController } from './chat-participants.controller';
@@ -31,7 +31,7 @@ describe('ChatParticipantsController', () => {
   const participantDto: CreateChatParticipantDto = {
     chatId: 5,
     userId: 7,
-    role: Role.CUSTOMER,
+    role: ROLE.CUSTOMER,
   };
 
   const participant: ChatParticipant = {
@@ -73,7 +73,7 @@ describe('ChatParticipantsController', () => {
     const query: QueryChatParticipantDto = {
       chatId: 5,
       userId: 7,
-      role: Role.CUSTOMER,
+      role: ROLE.CUSTOMER,
       limit: 10,
       page: 1,
     };
@@ -98,7 +98,7 @@ describe('ChatParticipantsController', () => {
   });
 
   it('should pass an id and update data to the service', async () => {
-    const updateDto: UpdateChatParticipantDto = { role: Role.SUPPORT };
+    const updateDto: UpdateChatParticipantDto = { role: ROLE.SUPPORT };
     const updated = { ...participant, ...updateDto };
     chatParticipantsService.update.mockResolvedValue(updated);
 

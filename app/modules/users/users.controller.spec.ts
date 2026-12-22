@@ -6,13 +6,21 @@ jest.mock('@nestjs/mapped-types', () => ({
   PartialType: (classRef: new (...args: never[]) => object) => classRef,
 }));
 
+// Isola os Guards e evita carregar suas dependências reais.
+jest.mock('@/auth/guards/auth.guard', () => ({
+  AuthTokenGuard: class AuthTokenGuard {},
+}));
+
+jest.mock('@/auth/guards/roles.guard', () => ({
+  RolesGuard: class RolesGuard {},
+}));
+
 import { User } from '@/entities/user.entity';
 import { CreateUserDto } from '@/modules/users/dto/create-user.dto';
 import { QueryUserDto } from '@/modules/users/dto/query-user.dto';
 import { UpdateUserDto } from '@/modules/users/dto/update-user.dto';
 import { ROLE } from '@/modules/users/enums/role.enum';
 import { ConflictException, NotFoundException } from '@nestjs/common';
-import { Test } from '@nestjs/testing';
 import { UsersController } from './users.controller';
 import { UsersService } from './users.service';
 
@@ -39,7 +47,7 @@ describe('UsersController', () => {
     updatedAt: new Date('2026-01-01'),
   };
 
-  beforeEach(async () => {
+  beforeEach(() => {
     usersService = {
       create: jest.fn(),
       query: jest.fn(),
@@ -48,12 +56,7 @@ describe('UsersController', () => {
       remove: jest.fn(),
     };
 
-    const moduleRef = await Test.createTestingModule({
-      controllers: [UsersController],
-      providers: [{ provide: UsersService, useValue: usersService }],
-    }).compile();
-
-    controller = moduleRef.get(UsersController);
+    controller = new UsersController(usersService as unknown as UsersService);
   });
 
   describe('create', () => {
@@ -68,6 +71,7 @@ describe('UsersController', () => {
       const error = new ConflictException(
         `O email ${userDto.email} já foi cadastrado`,
       );
+
       usersService.create.mockRejectedValue(error);
 
       await expect(controller.create(userDto)).rejects.toBe(error);
@@ -82,10 +86,12 @@ describe('UsersController', () => {
         limit: 10,
         page: 1,
       };
+
       const result = {
         data: [user],
         meta: { total: 1, limit: 10, page: 1, totalPages: 1 },
       };
+
       usersService.query.mockResolvedValue(result);
 
       await expect(controller.findAll(query)).resolves.toEqual(result);
@@ -94,6 +100,7 @@ describe('UsersController', () => {
 
     it('should propagate errors from the service', async () => {
       const error = new Error('Falha ao consultar usuários');
+
       usersService.query.mockRejectedValue(error);
 
       await expect(controller.findAll({} as QueryUserDto)).rejects.toBe(error);
@@ -112,6 +119,7 @@ describe('UsersController', () => {
       const error = new NotFoundException(
         'Usuário de id #99 não foi encontrado',
       );
+
       usersService.findOne.mockRejectedValue(error);
 
       await expect(controller.findOne(99)).rejects.toBe(error);
@@ -122,11 +130,13 @@ describe('UsersController', () => {
     it('should pass the user id and data to the service', async () => {
       const updateDto: UpdateUserDto = { name: 'Ana Souza' };
       const updatedUser = { ...user, ...updateDto };
+
       usersService.update.mockResolvedValue(updatedUser);
 
       await expect(controller.update(user.id, updateDto)).resolves.toEqual(
         updatedUser,
       );
+
       expect(usersService.update).toHaveBeenCalledWith(user.id, updateDto);
     });
 
@@ -134,6 +144,7 @@ describe('UsersController', () => {
       const error = new NotFoundException(
         'Usuário de id #99 não foi encontrado',
       );
+
       usersService.update.mockRejectedValue(error);
 
       await expect(controller.update(99, { name: 'Ana Souza' })).rejects.toBe(
@@ -149,6 +160,7 @@ describe('UsersController', () => {
       await expect(controller.remove(user.id)).resolves.toBe(
         'Conta removida com sucesso',
       );
+
       expect(usersService.remove).toHaveBeenCalledWith(user.id);
     });
 
@@ -156,6 +168,7 @@ describe('UsersController', () => {
       const error = new NotFoundException(
         'Usuário de id #99 não foi encontrado',
       );
+
       usersService.remove.mockRejectedValue(error);
 
       await expect(controller.remove(99)).rejects.toBe(error);
@@ -163,6 +176,7 @@ describe('UsersController', () => {
 
     it('should propagate a conflict when the user cannot be deleted', async () => {
       const error = new ConflictException('Não foi possível remover a conta');
+
       usersService.remove.mockRejectedValue(error);
 
       await expect(controller.remove(user.id)).rejects.toBe(error);

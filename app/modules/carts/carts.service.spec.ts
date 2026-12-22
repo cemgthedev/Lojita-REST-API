@@ -9,7 +9,7 @@ jest.mock('@nestjs/mapped-types', () => ({
 import 'reflect-metadata';
 import { Cart } from '@/entities/cart.entity';
 import { User } from '@/entities/user.entity';
-import { Role } from '@/modules/users/enums/role.enum';
+import { ROLE } from '@/modules/users/enums/role.enum';
 import { UsersService } from '@/modules/users/users.service';
 import { ConflictException, NotFoundException } from '@nestjs/common';
 import { DeleteResult, Repository, SelectQueryBuilder } from 'typeorm';
@@ -28,7 +28,7 @@ describe('CartsService', () => {
     name: 'Ana Silva',
     email: 'ana@example.com',
     password: 'password',
-    role: Role.CUSTOMER,
+    role: ROLE.CUSTOMER,
     createdAt: new Date('2026-01-01'),
     updatedAt: new Date('2026-01-01'),
   };

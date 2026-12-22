@@ -16,7 +16,7 @@ import { ProductsService } from '@/modules/products/products.service';
 import { CreateProductReviewDto } from '@/modules/product-reviews/dto/create-product-review.dto';
 import { QueryProductReviewDto } from '@/modules/product-reviews/dto/query-product-review.dto';
 import { UsersService } from '@/modules/users/users.service';
-import { Role } from '@/modules/users/enums/role.enum';
+import { ROLE } from '@/modules/users/enums/role.enum';
 import { ConflictException, NotFoundException } from '@nestjs/common';
 import { DeleteResult, Repository, SelectQueryBuilder } from 'typeorm';
 import { ProductReviewsService } from './product-reviews.service';
@@ -48,7 +48,7 @@ describe('ProductReviewsService', () => {
     name: 'Ana Silva',
     email: 'ana@example.com',
     password: 'password',
-    role: Role.CUSTOMER,
+    role: ROLE.CUSTOMER,
     createdAt: new Date('2026-01-01'),
     updatedAt: new Date('2026-01-01'),
   };

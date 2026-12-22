@@ -14,7 +14,7 @@ import { CHAT_TYPE } from '@/modules/chats/enums/chat-type.entity';
 import { ChatsService } from '@/modules/chats/chats.service';
 import { CreateMessageDto } from '@/modules/messages/dto/create-message.dto';
 import { QueryMessageDto } from '@/modules/messages/dto/query-message.dto';
-import { Role } from '@/modules/users/enums/role.enum';
+import { ROLE } from '@/modules/users/enums/role.enum';
 import { UsersService } from '@/modules/users/users.service';
 import { ConflictException, NotFoundException } from '@nestjs/common';
 import { DeleteResult, Repository, SelectQueryBuilder } from 'typeorm';
@@ -45,7 +45,7 @@ describe('MessagesService', () => {
     name: 'Ana Silva',
     email: 'ana@example.com',
     password: 'password',
-    role: Role.CUSTOMER,
+    role: ROLE.CUSTOMER,
     createdAt: new Date('2026-01-01'),
     updatedAt: new Date('2026-01-01'),
   };

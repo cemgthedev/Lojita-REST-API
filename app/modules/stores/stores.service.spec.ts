@@ -12,8 +12,8 @@ import { Store } from '@/entities/store.entity';
 import { User } from '@/entities/user.entity';
 import { CreateStoreDto } from '@/modules/stores/dto/create-store.dto';
 import { QueryStoreDto } from '@/modules/stores/dto/query-store.dto';
+import { ROLE } from '@/modules/users/enums/role.enum';
 import { UsersService } from '@/modules/users/users.service';
-import { Role } from '@/modules/users/enums/role.enum';
 import { ConflictException, NotFoundException } from '@nestjs/common';
 import { DeleteResult, Not, Repository, SelectQueryBuilder } from 'typeorm';
 import { StoresService } from './stores.service';
@@ -46,7 +46,7 @@ describe('StoresService', () => {
     name: 'Ana Silva',
     email: 'ana@example.com',
     password: 'password',
-    role: Role.CUSTOMER,
+    role: ROLE.CUSTOMER,
     createdAt: new Date('2026-01-01'),
     updatedAt: new Date('2026-01-01'),
   };
@@ -75,7 +75,7 @@ describe('StoresService', () => {
       findOne: jest.fn(),
       update: jest.fn(),
       remove: jest.fn(),
-    };
+    } as unknown as jest.Mocked<UsersService>;
 
     service = new StoresService(repository, usersService);
   });

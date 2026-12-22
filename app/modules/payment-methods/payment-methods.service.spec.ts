@@ -12,7 +12,7 @@ import { User } from '@/entities/user.entity';
 import { CreatePaymentMethodDto } from '@/modules/payment-methods/dto/create-payment-method.dto';
 import { QueryPaymentMethodDto } from '@/modules/payment-methods/dto/query-payment-method.dto';
 import { PAYMENT_METHOD_TYPE } from '@/modules/payment-methods/enums/payment-method-type.enum';
-import { Role } from '@/modules/users/enums/role.enum';
+import { ROLE } from '@/modules/users/enums/role.enum';
 import { UsersService } from '@/modules/users/users.service';
 import { ConflictException, NotFoundException } from '@nestjs/common';
 import { DeleteResult, Repository, SelectQueryBuilder } from 'typeorm';
@@ -37,7 +37,7 @@ describe('PaymentMethodsService', () => {
     name: 'Ana Silva',
     email: 'ana@example.com',
     password: 'password',
-    role: Role.CUSTOMER,
+    role: ROLE.CUSTOMER,
     createdAt: new Date('2026-01-01'),
     updatedAt: new Date('2026-01-01'),
   };

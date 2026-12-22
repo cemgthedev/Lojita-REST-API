@@ -1,3 +1,5 @@
+import 'reflect-metadata';
+
 jest.mock('@nestjs/typeorm', () => ({
   InjectRepository: () => () => undefined,
 }));
@@ -6,15 +8,14 @@ jest.mock('@nestjs/mapped-types', () => ({
   PartialType: (classRef: new (...args: never[]) => object) => classRef,
 }));
 
-import 'reflect-metadata';
-import { Chat } from '@/entities/chat.entity';
 import { ChatParticipant } from '@/entities/chat-participant.entity';
+import { Chat } from '@/entities/chat.entity';
 import { User } from '@/entities/user.entity';
-import { CHAT_TYPE } from '@/modules/chats/enums/chat-type.entity';
-import { ChatsService } from '@/modules/chats/chats.service';
 import { CreateChatParticipantDto } from '@/modules/chat-participants/dto/create-chat-participant.dto';
 import { QueryChatParticipantDto } from '@/modules/chat-participants/dto/query-chat-participant.dto';
-import { Role } from '@/modules/users/enums/role.enum';
+import { ChatsService } from '@/modules/chats/chats.service';
+import { CHAT_TYPE } from '@/modules/chats/enums/chat-type.entity';
+import { ROLE } from '@/modules/users/enums/role.enum';
 import { UsersService } from '@/modules/users/users.service';
 import { ConflictException, NotFoundException } from '@nestjs/common';
 import { DeleteResult, Repository, SelectQueryBuilder } from 'typeorm';
@@ -39,7 +40,7 @@ describe('ChatParticipantsService', () => {
     name: 'Ana Silva',
     email: 'ana@example.com',
     password: 'password',
-    role: Role.CUSTOMER,
+    role: ROLE.CUSTOMER,
     createdAt: new Date('2026-01-01'),
     updatedAt: new Date('2026-01-01'),
   };
@@ -47,7 +48,7 @@ describe('ChatParticipantsService', () => {
   const participantDto: CreateChatParticipantDto = {
     chatId: chat.id,
     userId: user.id,
-    role: Role.CUSTOMER,
+    role: ROLE.CUSTOMER,
   };
 
   const createParticipant = (): ChatParticipant => ({
@@ -133,7 +134,7 @@ describe('ChatParticipantsService', () => {
       const filters: QueryChatParticipantDto = {
         chatId: chat.id,
         userId: user.id,
-        role: Role.CUSTOMER,
+        role: ROLE.CUSTOMER,
         limit: 20,
         page: 2,
       };
@@ -169,7 +170,7 @@ describe('ChatParticipantsService', () => {
       expect(queryBuilder.andWhere).toHaveBeenNthCalledWith(
         3,
         'chatParticipant.role = :role',
-        { role: Role.CUSTOMER },
+        { role: ROLE.CUSTOMER },
       );
       expect(queryBuilder.take).toHaveBeenCalledWith(20);
       expect(queryBuilder.skip).toHaveBeenCalledWith(20);
@@ -221,7 +222,7 @@ describe('ChatParticipantsService', () => {
       const updated = {
         ...existing,
         userId: 8,
-        role: Role.SUPPORT,
+        role: ROLE.SUPPORT,
       };
       repository.findOne
         .mockResolvedValueOnce(existing)
@@ -232,7 +233,7 @@ describe('ChatParticipantsService', () => {
       await expect(
         service.update(existing.id, {
           userId: 8,
-          role: Role.SUPPORT,
+          role: ROLE.SUPPORT,
         }),
       ).resolves.toEqual(updated);
       expect(usersService.findOne).toHaveBeenCalledWith(8);
@@ -259,7 +260,7 @@ describe('ChatParticipantsService', () => {
     it('should not save when the participant does not exist', async () => {
       repository.findOne.mockResolvedValue(null);
 
-      await expect(service.update(99, { role: Role.SUPPORT })).rejects.toThrow(
+      await expect(service.update(99, { role: ROLE.SUPPORT })).rejects.toThrow(
         new NotFoundException(
           'Participante de chat de id #99 não foi encontrado',
         ),

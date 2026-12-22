@@ -13,7 +13,7 @@ export const databases = {
       rejectUnauthorized: false,
     },
     autoLoadEntities: (process.env.DB_AUTO_LOAD_ENTITIES ?? 'true') === 'true',
-    synchronize: false,
+    synchronize: (process.env.DB_SYNCHRONIZE ?? 'false') === 'true',
   },
   test: {
     type: process.env.DB_TYPE ?? 'postgres',

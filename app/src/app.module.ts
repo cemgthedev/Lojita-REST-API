@@ -1,3 +1,4 @@
+import { AuthModule } from '@/auth/auth.module';
 import { DBConnectModule } from '@/dinamic/db-connect.module';
 import { AttributesValuesModule } from '@/modules/attributes-values/attributes-values.module';
 import { AttributesModule } from '@/modules/attributes/attribute.module';
@@ -36,7 +37,6 @@ import { StoresModule } from '../modules/stores/stores.module';
 import { UsersModule } from '../modules/users/users.module';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { AuthModule } from '@/auth/auth.module';
 
 @Module({
   imports: [
@@ -48,7 +48,7 @@ import { AuthModule } from '@/auth/auth.module';
       },
     ]),
     DBConnectModule.register({
-      type: 'test',
+      type: process.env.NODE_ENV === 'production' ? 'production' : 'test',
     }),
     UsersModule,
     UserAddressModule,

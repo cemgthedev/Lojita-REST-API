@@ -23,6 +23,8 @@ import { UsersService } from './users.service';
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
+  @UseGuards(AuthTokenGuard, RolesGuard)
+  @Roles(ROLE.ADMIN, ROLE.SUPPORT)
   @Post()
   create(@Body() user: CreateUserDto) {
     return this.usersService.create(user);
@@ -35,7 +37,8 @@ export class UsersController {
     return this.usersService.query(query);
   }
 
-  @UseGuards(AuthTokenGuard)
+  @UseGuards(AuthTokenGuard, RolesGuard)
+  @Roles(ROLE.ADMIN, ROLE.SUPPORT, ROLE.SELLER, ROLE.CUSTOMER)
   @Get(':id')
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.usersService.findOne(+id);

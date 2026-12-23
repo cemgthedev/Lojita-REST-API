@@ -1,3 +1,5 @@
+import 'reflect-metadata';
+
 jest.mock('@nestjs/typeorm', () => ({
   InjectRepository: () => () => undefined,
 }));
@@ -7,7 +9,15 @@ jest.mock('@nestjs/mapped-types', () => ({
   OmitType: (classRef: new (...args: never[]) => object) => classRef,
 }));
 
-import 'reflect-metadata';
+// Isola os Guards e evita carregar suas dependências reais.
+jest.mock('@/auth/guards/auth.guard', () => ({
+  AuthTokenGuard: class AuthTokenGuard {},
+}));
+
+jest.mock('@/auth/guards/roles.guard', () => ({
+  RolesGuard: class RolesGuard {},
+}));
+
 import { Payment } from '@/entities/payment.entity';
 import { CreatePaymentDto } from '@/modules/payments/dto/create-payment.dto';
 import { QueryPaymentDto } from '@/modules/payments/dto/query-payment.dto';

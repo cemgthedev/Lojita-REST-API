@@ -1,3 +1,5 @@
+import 'reflect-metadata';
+
 jest.mock('@nestjs/typeorm', () => ({
   InjectRepository: () => () => undefined,
 }));
@@ -6,14 +8,22 @@ jest.mock('@nestjs/mapped-types', () => ({
   PartialType: (classRef: new (...args: never[]) => object) => classRef,
 }));
 
-import 'reflect-metadata';
+// Isola os Guards e evita carregar suas dependências reais.
+jest.mock('@/auth/guards/auth.guard', () => ({
+  AuthTokenGuard: class AuthTokenGuard {},
+}));
+
+jest.mock('@/auth/guards/roles.guard', () => ({
+  RolesGuard: class RolesGuard {},
+}));
+
 import { STATUS } from '@/common/enums/status.enum';
 import { Coupon } from '@/entities/coupon.entity';
-import { COUPON_SCOPE_TYPE } from '@/modules/coupons/enums/coupon-scope-type.enum';
-import { COUPON_TYPE } from '@/modules/coupons/enums/coupon-type.enum';
 import { CreateCouponDto } from '@/modules/coupons/dto/create-coupon.dto';
 import { QueryCouponDto } from '@/modules/coupons/dto/query-coupon.dto';
 import { UpdateCouponDto } from '@/modules/coupons/dto/update-coupon.dto';
+import { COUPON_SCOPE_TYPE } from '@/modules/coupons/enums/coupon-scope-type.enum';
+import { COUPON_TYPE } from '@/modules/coupons/enums/coupon-type.enum';
 import {
   BadRequestException,
   ConflictException,
